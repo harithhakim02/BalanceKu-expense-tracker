@@ -16,6 +16,15 @@ import { useCurrentDate } from "../hooks/useCurrentDate";
 
 const supportedCurrencies = ["IDR", "USD", "MYR", "SGD", "EUR", "GBP"];
 
+const formatAmountInput = (value) => {
+  const digits = String(value ?? "").replace(/\D/g, "");
+  return digits
+    ? new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 }).format(
+        Number(digits),
+      )
+    : "";
+};
+
 export default function Budget() {
   const {
     budgets,
@@ -227,15 +236,22 @@ export default function Budget() {
 
           <Field label={`Budget amount (${form.currency})`}>
             <Input
-              type="number"
-              min="1"
-              step="any"
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
               required
-              value={form.amount}
+              placeholder="0"
+              value={formatAmountInput(form.amount)}
               onChange={(event) =>
-                setForm({ ...form, amount: event.target.value })
+                setForm({
+                  ...form,
+                  amount: event.target.value.replace(/\D/g, ""),
+                })
               }
             />
+            <small className="text-muted">
+              Use numbers only. Thousands separators are added automatically.
+            </small>
           </Field>
 
           <div className="grid grid-cols-2 gap-3">
