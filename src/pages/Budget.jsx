@@ -2,7 +2,15 @@ import { useState } from "react";
 import CategoryIcon from "../components/CategoryIcon";
 import { Plus, Trash2 } from "lucide-react";
 import { useApp } from "../context/AppContext";
-import { Button, Card, Field, Input, Modal, Select, EmptyState } from "../components/ui";
+import {
+  Button,
+  Card,
+  Field,
+  Input,
+  Modal,
+  Select,
+  EmptyState,
+} from "../components/ui";
 import { formatCurrency } from "../utils/formatCurrency";
 import { useCurrentDate } from "../hooks/useCurrentDate";
 
@@ -20,7 +28,8 @@ export default function Budget() {
   } = useApp();
   const [open, setOpen] = useState(false);
   const now = useCurrentDate();
-  const displayCurrency = settings.find((item) => item.id === "preferences")?.currency || "IDR";
+  const displayCurrency =
+    settings.find((item) => item.id === "preferences")?.currency || "IDR";
   const [form, setForm] = useState({
     categoryId: "",
     amount: "",
@@ -42,7 +51,11 @@ export default function Budget() {
 
   const submit = async (event) => {
     event.preventDefault();
-    await saveBudget({ ...form, amount: Number(form.amount), currency: form.currency });
+    await saveBudget({
+      ...form,
+      amount: Number(form.amount),
+      currency: form.currency,
+    });
     setOpen(false);
     setForm((current) => ({ ...current, amount: "" }));
   };
@@ -60,10 +73,17 @@ export default function Budget() {
       )
       .reduce(
         (total, transaction) =>
-          total + convertAmount(transaction.amount, transaction.currency || displayCurrency),
+          total +
+          convertAmount(
+            transaction.amount,
+            transaction.currency || displayCurrency,
+          ),
         0,
       );
-    const displayAmount = convertAmount(budget.amount, budget.currency || displayCurrency);
+    const displayAmount = convertAmount(
+      budget.amount,
+      budget.currency || displayCurrency,
+    );
 
     return {
       ...budget,
@@ -90,7 +110,9 @@ export default function Budget() {
       {rows.length ? (
         <div className="grid gap-4 md:grid-cols-2">
           {rows.map((budget) => {
-            const category = categories.find((item) => item.id === budget.categoryId);
+            const category = categories.find(
+              (item) => item.id === budget.categoryId,
+            );
 
             return (
               <Card key={budget.id}>
@@ -106,9 +128,14 @@ export default function Budget() {
                       <CategoryIcon name={category?.icon} size={19} />
                     </span>
                     <div>
-                      <p className="font-semibold">{category?.name || "Removed category"}</p>
+                      <p className="font-semibold">
+                        {category?.name || "Removed category"}
+                      </p>
                       <p className="mt-1 text-xs text-secondary">
-                        {new Date(budget.year, budget.month - 1).toLocaleDateString("en-US", {
+                        {new Date(
+                          budget.year,
+                          budget.month - 1,
+                        ).toLocaleDateString("en-US", {
                           month: "long",
                           year: "numeric",
                         })}
@@ -117,7 +144,9 @@ export default function Budget() {
                   </div>
                   <button
                     type="button"
-                    onClick={() => confirm("Delete this budget?") && deleteBudget(budget.id)}
+                    onClick={() =>
+                      confirm("Delete this budget?") && deleteBudget(budget.id)
+                    }
                     className="text-secondary hover:text-expense"
                     aria-label="Delete budget"
                   >
@@ -126,7 +155,9 @@ export default function Budget() {
                 </div>
 
                 <div className="mt-5 flex justify-between gap-3 text-sm">
-                  <span>{formatCurrency(budget.spent, displayCurrency)} spent</span>
+                  <span>
+                    {formatCurrency(budget.spent, displayCurrency)} spent
+                  </span>
                   <span className="text-secondary">
                     of {formatCurrency(budget.displayAmount, displayCurrency)}
                   </span>
@@ -137,7 +168,9 @@ export default function Budget() {
                     style={{ width: `${Math.min(100, budget.percent)}%` }}
                   />
                 </div>
-                <p className={`mt-2 text-xs ${budget.percent >= 80 ? "text-expense" : "text-secondary"}`}>
+                <p
+                  className={`mt-2 text-xs ${budget.percent >= 80 ? "text-expense" : "text-secondary"}`}
+                >
                   {budget.percent.toFixed(0)}% used
                   {budget.percent >= 100
                     ? " · Budget exceeded"
@@ -162,7 +195,9 @@ export default function Budget() {
             <Select
               required
               value={form.categoryId}
-              onChange={(event) => setForm({ ...form, categoryId: event.target.value })}
+              onChange={(event) =>
+                setForm({ ...form, categoryId: event.target.value })
+              }
             >
               <option value="">Choose category</option>
               {categories
@@ -178,15 +213,16 @@ export default function Budget() {
           <Field label="Budget currency">
             <Select
               value={form.currency}
-              onChange={(event) => setForm({ ...form, currency: event.target.value })}
+              onChange={(event) =>
+                setForm({ ...form, currency: event.target.value })
+              }
             >
               {supportedCurrencies.map((code) => (
-                <option key={code} value={code}>{code}</option>
+                <option key={code} value={code}>
+                  {code}
+                </option>
               ))}
             </Select>
-            <small className="text-muted">
-              The budget is saved in this currency. It will be converted to your display currency on the Budget page.
-            </small>
           </Field>
 
           <Field label={`Budget amount (${form.currency})`}>
@@ -196,7 +232,9 @@ export default function Budget() {
               step="any"
               required
               value={form.amount}
-              onChange={(event) => setForm({ ...form, amount: event.target.value })}
+              onChange={(event) =>
+                setForm({ ...form, amount: event.target.value })
+              }
             />
           </Field>
 
@@ -204,11 +242,15 @@ export default function Budget() {
             <Field label="Month">
               <Select
                 value={form.month}
-                onChange={(event) => setForm({ ...form, month: Number(event.target.value) })}
+                onChange={(event) =>
+                  setForm({ ...form, month: Number(event.target.value) })
+                }
               >
                 {Array.from({ length: 12 }, (_, index) => (
                   <option key={index + 1} value={index + 1}>
-                    {new Date(2000, index, 1).toLocaleDateString("en-US", { month: "long" })}
+                    {new Date(2000, index, 1).toLocaleDateString("en-US", {
+                      month: "long",
+                    })}
                   </option>
                 ))}
               </Select>
@@ -217,13 +259,19 @@ export default function Budget() {
               <Input
                 type="number"
                 value={form.year}
-                onChange={(event) => setForm({ ...form, year: Number(event.target.value) })}
+                onChange={(event) =>
+                  setForm({ ...form, year: Number(event.target.value) })
+                }
               />
             </Field>
           </div>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="secondary" onClick={() => setOpen(false)}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setOpen(false)}
+            >
               Cancel
             </Button>
             <Button type="submit">Save budget</Button>
