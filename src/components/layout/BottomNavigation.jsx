@@ -40,7 +40,11 @@ export default function BottomNavigation() {
           >
             {({ isActive }) => (
               <>
-                <Icon size={19} strokeWidth={isActive ? 2.25 : 1.8} aria-hidden="true" />
+                <Icon
+                  size={19}
+                  strokeWidth={isActive ? 2.25 : 1.8}
+                  aria-hidden="true"
+                />
                 <span className="whitespace-nowrap">{label}</span>
               </>
             )}

@@ -6,5 +6,9 @@ export const todayISO = () => {
 export const monthKey = (date) => String(date || "").slice(0, 7);
 export const formatShortDate = (date) => {
   if (!date) return "—";
-  return new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" }).format(new Date(`${date}T00:00:00`));
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(`${date}T00:00:00`));
 };

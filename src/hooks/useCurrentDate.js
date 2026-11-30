@@ -8,11 +8,18 @@ export function useCurrentDate() {
     let timeout;
     const scheduleNextDay = () => {
       const current = new Date();
-      const nextDay = new Date(current.getFullYear(), current.getMonth(), current.getDate() + 1);
-      timeout = window.setTimeout(() => {
-        setNow(new Date());
-        scheduleNextDay();
-      }, Math.max(1000, nextDay.getTime() - current.getTime() + 250));
+      const nextDay = new Date(
+        current.getFullYear(),
+        current.getMonth(),
+        current.getDate() + 1,
+      );
+      timeout = window.setTimeout(
+        () => {
+          setNow(new Date());
+          scheduleNextDay();
+        },
+        Math.max(1000, nextDay.getTime() - current.getTime() + 250),
+      );
     };
     const onFocus = () => setNow(new Date());
     scheduleNextDay();
